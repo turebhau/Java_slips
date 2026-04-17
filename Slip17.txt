@@ -1,0 +1,105 @@
+1) Write a java program to accept ‘N’ integers from a user. Store and 
+display integers in sorted order having proper collection class. The 
+collection should not accept duplicate elements. 
+
+// saved by  vim Slip17.java
+
+
+import java.util.*; 
+import java.io.*; 
+ 
+class Slip17_1 
+{ 
+    public static void main(String[] args) throws Exception 
+    { 
+int no, element, i; 
+BufferedReader br = new BufferedReader( 
+new InputStreamReader(System.in)); 
+TreeSet<Integer> ts = new TreeSet<Integer>(); 
+System.out.println("Enter the number of elements:"); 
+no = Integer.parseInt(br.readLine()); 
+for(i = 0; i < no; i++) 
+{ 
+System.out.println("Enter the element:"); 
+element = Integer.parseInt(br.readLine()); 
+ts.add(element); 
+} 
+System.out.println("The elements in sorted order: " + ts); 
+System.out.println("Enter element to be search:"); 
+element = Integer.parseInt(br.readLine()); 
+if(ts.contains(element)) 
+System.out.println("Element is found"); 
+else 
+System.out.println("Element is NOT found"); 
+} 
+} 
+
+2) Write a java program using Multithreading to display the number’s 
+between 1 to 100 continuously in a JTextField by clicking on JButton. (Use 
+Runnable Interface & Swing). 
+
+// saved by vim Slip17_2.java
+
+import java.awt.event.*; 
+import javax.swing.*; 
+class Message implements Runnable 
+{ 
+JTextField t; 
+Message(JTextField t) 
+{ 
+        this.t = t; 
+    } 
+ 
+    public void run() 
+    { 
+        for(int i = 1; i <= 100; i++) 
+        { 
+            t.setText("" + i); 
+ 
+            try 
+            { 
+                Thread.sleep(50); 
+            } 
+            catch(Exception e) 
+            { 
+                e.printStackTrace(); 
+            } 
+        } 
+    } 
+} 
+ 
+class Slip17_2 implements ActionListener 
+{ 
+    JFrame f; 
+    JPanel p; 
+    JTextField t; 
+    JButton b; 
+ 
+    Slip17_2() 
+    { 
+        f = new JFrame("Thread Example"); 
+        p = new JPanel(); 
+        t = new JTextField(20); 
+        b = new JButton("Start"); 
+ 
+        b.addActionListener(this); 
+ 
+        p.add(t); 
+        p.add(b); 
+ 
+        f.add(p); 
+        f.setSize(300,150); 
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
+f.setVisible(true); 
+} 
+public void actionPerformed(ActionEvent e) 
+{ 
+Message m = new Message(t); 
+Thread t1 = new Thread(m); 
+t1.start(); 
+} 
+public static void main(String args[]) 
+{ 
+new Slip17_2(); 
+} 
+}

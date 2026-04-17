@@ -1,0 +1,122 @@
+1.Write a Java program using Multithreading to display all the alphabets 
+between ‘A’ to ‘Z’ after every 2 seconds.
+ 
+// save by =vim Slip1A.java
+
+public class Slip1A extends Thread
+{
+char c;
+public void run()
+{
+for(c = 'A'; c<='Z';c++)
+{
+System.out.println(""+c);
+try
+{
+Thread.sleep(2000);
+}
+catch(Exception e)
+{
+e.printStackTrace();
+}
+}
+}
+public static void main(String args[])
+{
+Slip1A t = new Slip1A ();
+t.start();
+}
+}
+
+
+2.Write a Java program to accept the details of Employee (Eno, EName, 
+Salary) from a user and store it into the database. (Use Swing) 
+
+sudo su postgres
+password rjspm123
+psql
+create database company;
+\c company;
+CREATE TABLE employee (
+    eno INT PRIMARY KEY,
+    ename VARCHAR(50),
+    salary DOUBLE PRECISION
+);
+exit
+exit
+vim EmployeeForm.java
+javac EmployeeFrom.java
+java EmployeeForm
+
+import javax.swing.*; 
+import java.awt.event.*; 
+import java.sql.*; 
+public class EmployeeForm extends JFrame implements ActionListener 
+{ 
+JLabel l1,l2,l3; 
+JTextField t1,t2,t3; 
+JButton b1; 
+EmployeeForm() 
+{ 
+l1 = new JLabel("Employee No"); 
+l2 = new JLabel("Employee Name"); 
+l3 = new JLabel("Salary"); 
+t1 = new JTextField(); 
+t2 = new JTextField(); 
+t3 = new JTextField(); 
+b1 = new JButton("Save"); 
+setLayout(null); 
+l1.setBounds(50,50,120,30); 
+t1.setBounds(180,50,150,30); 
+l2.setBounds(50,100,120,30); 
+t2.setBounds(180,100,150,30); 
+l3.setBounds(50,150,120,30); 
+t3.setBounds(180,150,150,30); 
+b1.setBounds(120,220,100,30); 
+add(l1); add(t1); 
+add(l2); add(t2); 
+add(l3); add(t3); 
+add(b1); 
+b1.addActionListener(this); 
+setSize(400,350); 
+setVisible(true); 
+setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
+} 
+public void actionPerformed(ActionEvent e) 
+{ 
+        try 
+        { 
+            int eno = Integer.parseInt(t1.getText()); 
+            String ename = t2.getText(); 
+            double salary = Double.parseDouble(t3.getText()); 
+ 
+            Class.forName("org.postgresql.Driver"); 
+ 
+            Connection con = DriverManager.getConnection( 
+                "jdbc:postgresql:company", "postgres", "bcs” ); 
+ 
+            PreparedStatement ps = con.prepareStatement( 
+                "insert into employee values(?,?,?)" 
+            ); 
+ 
+            ps.setInt(1, eno); 
+            ps.setString(2, ename); 
+            ps.setDouble(3, salary); 
+ 
+            ps.executeUpdate(); 
+ 
+            JOptionPane.showMessageDialog(this,"Record Inserted Successfully"); 
+ 
+            con.close(); 
+        } 
+        catch(Exception ex) 
+        { 
+            System.out.println(ex); 
+        } 
+    } 
+ 
+    public static void main(String args[]) 
+    { 
+        new EmployeeForm(); 
+    } 
+}

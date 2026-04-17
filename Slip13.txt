@@ -1,0 +1,102 @@
+) Write a Java program to display information about the database and list 
+all the tables in the database. (Use DatabaseMetaData).  
+ 
+CREATE DATABASE dbtry;
+\c dbtry;
+CREATE TABLE Student (
+    ID INT PRIMARY KEY,
+    Name VARCHAR(50)
+);
+
+CREATE TABLE Teacher (
+    TID INT PRIMARY KEY,
+    TName VARCHAR(50)
+);exit
+exit
+vim DBMetaData.java
+javac DBMetaData.java
+java DBMetaData 
+
+import java.sql.*; 
+ 
+public class DBMetaData 
+{ 
+public static void main(String[] args) throws Exception 
+{ 
+ResultSet rs; 
+Class.forName("org.postgresql.Driver"); 
+Connection conn = DriverManager.getConnection( 
+"jdbc:postgresql:dbtry", 
+"postgres", 
+"bcs"); 
+DatabaseMetaData dbmd = conn.getMetaData(); 
+System.out.println("Database Product Name : " + 
+dbmd.getDatabaseProductName()); 
+System.out.println("User Name : " + dbmd.getUserName()); 
+System.out.println("Driver Name : " + dbmd.getDriverName()); 
+System.out.println("Driver Version : " + dbmd.getDriverVersion()); 
+System.out.println("Database Version : " + 
+dbmd.getDatabaseMajorVersion()); 
+rs = dbmd.getTables(null, null, null, new String[]{"TABLE"}); 
+System.out.println("\nList of Tables in Database:"); 
+while(rs.next()) 
+{ 
+String tableName = rs.getString("TABLE_NAME"); 
+System.out.println("Table : " + tableName); 
+} 
+conn.close(); 
+} 
+}
+
+2) Write a Java program to show lifecycle (creation, sleep, and dead) of a 
+thread. Program should print randomly the name of thread and value of 
+sleep time. The name of the thread should be hard coded through 
+constructor. The sleep time of a thread will be a random integer in the 
+range 0 to 4999. 
+
+// saved by vim ThreadLifeCycleDemo.java
+
+import java.util.Random; 
+ 
+class MyThread extends Thread { 
+    int sleepTime; 
+ 
+        MyThread(String name) { 
+        super(name); 
+    } 
+ 
+    public void run() { 
+        try { 
+            Random r = new Random(); 
+             
+             
+            sleepTime = r.nextInt(5000); 
+ 
+            System.out.println("Thread Created: " + getName()); 
+            System.out.println("Thread " + getName() + " sleeping for " + 
+sleepTime + " milliseconds"); 
+ 
+             
+            Thread.sleep(sleepTime); 
+ 
+            System.out.println("Thread " + getName() + " is finished (Dead state)"); 
+ 
+        } catch (InterruptedException e) { 
+            System.out.println(e); 
+        } 
+    } 
+} 
+ 
+public class ThreadLifeCycleDemo { 
+    public static void main(String[] args) { 
+ 
+         
+        MyThread t1 = new MyThread("Thread-A"); 
+        MyThread t2 = new MyThread("Thread-B"); 
+        MyThread t3 = new MyThread("Thread-C"); 
+ 
+        t1.start(); 
+        t2.start(); 
+        t3.start(); 
+    } 
+}

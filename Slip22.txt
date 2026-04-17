@@ -1,0 +1,171 @@
+1) Write a Menu Driven program in Java for the following: Assume 
+Employee table with attributes (ENo, EName, Salary) is already created. 1. 
+Insert 2. Update 3. Display 4. Exit. 
+
+  sudo su postgres
+password rjspm123
+psql
+create database company;
+\c company;
+CREATE TABLE employee (
+    eno INT PRIMARY KEY,
+    ename VARCHAR(50),
+    salary DOUBLE PRECISION
+);
+exit
+exit
+vim EmployeeMenu.java
+javac EmployeeMenu.java
+java EmployeeMenu
+
+import java.sql.*; 
+import java.util.Scanner; 
+ 
+public class EmployeeMenu { 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+ 
+        Connection con = null; 
+        PreparedStatement ps = null; 
+        ResultSet rs = null; 
+ 
+        try { 
+            Class.forName("org.postgresql.Driver"); 
+ 
+             
+            con = DriverManager.getConnection( 
+                    "jdbc:postgresql:company", 
+                    "postgres", 
+                    "bcs"); 
+ 
+            int choice; 
+ 
+            do { 
+                System.out.println("\n--- Employee Menu ---"); 
+                System.out.println("1. Insert"); 
+                System.out.println("2. Update"); 
+                System.out.println("3. Display"); 
+                System.out.println("4. Exit"); 
+                System.out.print("Enter choice: "); 
+                choice = sc.nextInt(); 
+ 
+                switch (choice) { 
+ 
+                    case 1: 
+                        System.out.print("Enter Employee No: "); 
+                        int eno = sc.nextInt(); 
+                        sc.nextLine(); 
+ 
+                        System.out.print("Enter Employee Name: "); 
+                        String name = sc.nextLine(); 
+ 
+                        System.out.print("Enter Salary: "); 
+                        double salary = sc.nextDouble(); 
+ 
+                        ps = con.prepareStatement( 
+                                "INSERT INTO Employee VALUES (?, ?, ?)"); 
+                        ps.setInt(1, eno); 
+                        ps.setString(2, name); 
+                        ps.setDouble(3, salary); 
+ 
+                        int i = ps.executeUpdate(); 
+                        if (i > 0) 
+                            System.out.println("Record Inserted Successfully"); 
+                        break; 
+ 
+                    case 2: 
+                        System.out.print("Enter Employee No to Update: "); 
+                        int ueno = sc.nextInt(); 
+ 
+                        System.out.print("Enter New Salary: "); 
+                        double newSalary = sc.nextDouble(); 
+ 
+                        ps = con.prepareStatement( 
+                                "UPDATE Employee SET Salary=? WHERE ENo=?"); 
+                        ps.setDouble(1, newSalary); 
+                        ps.setInt(2, ueno); 
+ 
+                        int j = ps.executeUpdate(); 
+                        if (j > 0) 
+                            System.out.println("Record Updated Successfully"); 
+                        else 
+                            System.out.println("Record Not Found"); 
+                        break; 
+ 
+                    case 3: 
+                        ps = con.prepareStatement("SELECT * FROM Employee"); 
+                        rs = ps.executeQuery(); 
+ 
+                        System.out.println("\nENo\tEName\tSalary"); 
+                        while (rs.next()) { 
+                            System.out.println(rs.getInt(1) + "\t" + 
+                                               rs.getString(2) + "\t" + 
+                                               rs.getDouble(3)); 
+                        } 
+                        break; 
+ 
+                    case 4: 
+                        System.out.println("Exiting..."); 
+                        break; 
+ 
+                    default: 
+                        System.out.println("Invalid Choice"); 
+                } 
+ 
+            } while (choice != 4); 
+ 
+        } catch (Exception e) { 
+            e.printStackTrace(); 
+        } finally { 
+            try { 
+                if (con != null) 
+                    con.close(); 
+            } catch (Exception e) { 
+                e.printStackTrace(); 
+            } 
+        } 
+ 
+        sc.close(); 
+    } 
+} 
+ 
+ 
+2) Write a JSP program which accepts UserName in a TextField and greets 
+the user according to the time on server machine. 
+
+cd /var/lib/tomcat/webapps/Root
+//sudo vim greeting.jsp
+//http://localhost:8080/greeting.jsp
+//-------------Or----------------
+//localhost:8080/greeting.jsp
+ 
+<%@ page import="java.time.LocalTime" %> 
+<html> 
+<head> 
+    <title>Greeting Page</title> 
+</head> 
+<body> 
+    <form method="post"> 
+        Enter User Name: <input type="text" name="uname" /> 
+        <input type="submit" value="Submit" /> 
+    </form> 
+ 
+    <% 
+        String name = request.getParameter("uname"); 
+        if (name != null && !name.isEmpty()) { 
+            LocalTime time = LocalTime.now(); 
+            int hour = time.getHour(); 
+            String msg; 
+ 
+            if (hour < 12) 
+                msg = "Good Morning"; 
+            else if (hour < 18) 
+                msg = "Good Afternoon"; 
+            else 
+                msg = "Good Evening"; 
+ 
+            out.println("<h2>" + msg + ", " + name + "</h2>"); 
+        } 
+    %> 
+</body> 
+</html> 

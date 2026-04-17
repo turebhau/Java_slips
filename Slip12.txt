@@ -1,0 +1,185 @@
+1.Write a JSP program to check whether given number is Perfect or not. 
+(Use Include directive). 
+
+//cd /var/lib/tomcat/webapps/Root
+//sudo vim PerfectNumber.jsp
+//http://localhost:8080/PerfectNumber.jsp
+//-------------Or----------------
+//localhost:8080/PerfectNumber.jsp
+
+
+<%@ page import="java.util.*" %> 
+<html> 
+<head> 
+<title>Perfect Number Checker</title> 
+</head> 
+<body> 
+<h2>Perfect Number Checker</h2> 
+<hr> 
+<form action="PerfectNumber.jsp" method="post"> 
+Enter a number: 
+<input type="text" name="num"> 
+<input type="submit" value="Check" name="submit"> 
+</form> 
+<% 
+if(request.getParameter("submit") != null) 
+{ 
+int num = Integer.parseInt(request.getParameter("num")); 
+int sum = 0; 
+for(int i = 1; i < num; i++) 
+{ 
+if(num % i == 0) 
+sum += i; 
+} 
+if(sum == num) 
+out.println("<h3><span style='color:red;'>" + num + " is a Perfect 
+Number</span></h3>"); 
+else 
+out.println("<h3><span style='color:red;'>" + num + " is NOT a Perfect 
+Number</span></h3>"); 
+} 
+%> 
+</body> 
+</html> 
+
+--------------------------------------------------------------------
+2) Write a Java Program to create a PROJECT table with field’s 
+project_id, Project_name, Project_description, Project_Status. Insert 
+values in the table. Display all the details of the PROJECT table in a 
+tabular format on the screen.(using swing). 
+
+sudo su postgres
+password rjspm123
+psql
+create database project_DB;
+\c projectDB;
+
+CREATE TABLE project (
+    project_id INT PRIMARY KEY,
+    project_name VARCHAR(50),
+    project_description VARCHAR(100),
+    project_status VARCHAR(20)
+);
+exit
+exit
+vim ProjectTable.java
+javac ProjectTable.java
+java ProjectTable
+
+import java.sql.*; 
+import java.awt.*; 
+import java.awt.event.*; 
+import javax.swing.*; 
+import java.util.*; 
+public class ProjectTable extends JFrame implements ActionListener 
+{ 
+JLabel l1,l2,l3,l4; 
+JTextField t1,t2,t3,t4; 
+JButton b1,b2; 
+Connection con; 
+PreparedStatement ps; 
+Statement stmt; 
+ResultSet rs; 
+JTable table; 
+JScrollPane sp; 
+Vector columnNames = new Vector(); 
+Vector data = new Vector(); 
+ProjectTable() 
+{ 
+l1=new JLabel("Project ID"); 
+l2=new JLabel("Project Name"); 
+l3=new JLabel("Project Description"); 
+l4=new JLabel("Project Status"); 
+t1=new JTextField(15); 
+t2=new JTextField(15); 
+t3=new JTextField(15); 
+t4=new JTextField(15); 
+b1=new JButton("Insert"); 
+b2=new JButton("Display"); 
+b1.addActionListener(this); 
+b2.addActionListener(this); 
+setLayout(new FlowLayout()); 
+add(l1); add(t1); 
+add(l2); add(t2); 
+add(l3); add(t3); 
+add(l4); add(t4); 
+add(b1); add(b2); 
+        setSize(500,400); 
+        setVisible(true); 
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
+    } 
+ 
+    public void actionPerformed(ActionEvent e) 
+    { 
+        try 
+        { 
+            Class.forName("org.postgresql.Driver"); 
+ 
+            con = DriverManager.getConnection( 
+            "jdbc:postgresql:project_DB", 
+            "postgres", 
+            "bcs"); 
+ 
+            if(e.getSource()==b1) 
+            { 
+                int id=Integer.parseInt(t1.getText()); 
+                String name=t2.getText(); 
+                String desc=t3.getText(); 
+                String status=t4.getText(); 
+ 
+                ps=con.prepareStatement( 
+                "insert into project values(?,?,?,?)"); 
+ 
+                ps.setInt(1,id); 
+                ps.setString(2,name); 
+                ps.setString(3,desc); 
+                ps.setString(4,status); 
+ 
+                ps.executeUpdate(); 
+ 
+                JOptionPane.showMessageDialog(this,"Record Inserted"); 
+            } 
+ 
+            if(e.getSource()==b2) 
+            { 
+                stmt=con.createStatement(); 
+                rs=stmt.executeQuery("select * from project"); 
+ 
+                ResultSetMetaData rsmd=rs.getMetaData(); 
+                int columns=rsmd.getColumnCount(); 
+ 
+                columnNames.clear(); 
+                data.clear(); 
+ 
+                for(int i=1;i<=columns;i++) 
+                    columnNames.add(rsmd.getColumnName(i)); 
+ 
+                while(rs.next()) 
+                { 
+                    Vector row=new Vector(); 
+ 
+                    for(int i=1;i<=columns;i++) 
+                        row.add(rs.getObject(i)); 
+ 
+                    data.add(row); 
+                } 
+ 
+                table=new JTable(data,columnNames); 
+                sp=new JScrollPane(table); 
+ 
+                add(sp); 
+                setVisible(true); 
+            } 
+        } 
+        catch(Exception ex) 
+        { 
+            System.out.println(ex); 
+        } 
+    } 
+ 
+    public static void main(String args[]) 
+    { 
+        new ProjectTable(); 
+    } 
+} 
+

@@ -1,0 +1,100 @@
+1) Write a java program to delete the details of given employee (ENo, 
+EName, Salary). accept Employee ID through command line.(Use 
+PreparedStatement Interface).
+
+sudo su postgres
+password rjspm123
+psql
+create database company;
+\c company;
+CREATE TABLE employee (
+    eno INT PRIMARY KEY,
+    ename VARCHAR(50),
+    salary DOUBLE PRECISION
+);
+exit
+exit
+vim DeleteEmployee.java
+javac DeleteEmployee.java
+java DeleteEmployee
+
+import java.sql.*; 
+ 
+public class DeleteEmployee { 
+    public static void main(String[] args) { 
+        if (args.length != 1) { 
+            System.out.println("Usage: java DeleteEmployee <EmployeeID>"); 
+            return; 
+        } 
+ 
+        int empId = Integer.parseInt(args[0]); 
+ 
+        try { 
+            Class.forName("org.postgresql.Driver");  
+            Connection con = DriverManager.getConnection( 
+                "jdbc:postgresql:company", “postgres", "bcs"); 
+ 
+            String sql = "DELETE FROM Employee WHERE ENo = ?"; 
+            PreparedStatement ps = con.prepareStatement(sql); 
+            ps.setInt(1, empId); 
+ 
+            int rows = ps.executeUpdate(); 
+            if (rows > 0) { 
+                System.out.println("Employee with ID " + empId + " deleted 
+successfully."); 
+            } else { 
+                System.out.println("Employee not found."); 
+            } 
+ 
+            ps.close(); 
+            con.close(); 
+        } catch (Exception e) { 
+            System.out.println("Error: " + e); 
+        } 
+    } 
+} 
+ 
+2) Write a JSP program to calculate sum of first and last digit of a given 
+number. Display sum in Red Color with font size 18. 
+
+cd /var/lib/tomcat/webapps/Root
+//sudo vim SumFirstLast.jsp
+//http://localhost:8080/SumFirstLast.jsp
+//-------------Or----------------
+//localhost:8080/SumFirstLast.jsp
+ 
+<%@ page import="java.util.*" %> 
+<html> 
+<head><title>Sum of First and Last Digit</title></head> 
+<body> 
+ 
+<h2>Sum of First and Last Digit</h2> 
+<hr> 
+ 
+<form action="SumFirstLast.jsp" method="post"> 
+    Enter a number: <input type="text" name="num"> 
+    <input type="submit" value="Calculate" name="submit"> 
+</form> 
+<% 
+if(request.getParameter("submit") != null) 
+{ 
+String input = request.getParameter("num"); 
+if(input != null && input.matches("\\d+")) 
+{ 
+int num = Integer.parseInt(input); 
+int lastDigit = num % 10; 
+int firstDigit = num; 
+while(firstDigit >= 10) firstDigit /= 10; 
+int sum = firstDigit + lastDigit; 
+out.println("<h3><span style='color:red; font-size:18px;'>Sum of first and 
+last digit: " + sum + "</span></h3>"); 
+} 
+else 
+{ 
+out.println("<h3><span style='color:red;'>Please enter a valid 
+number!</span></h3>"); 
+} 
+} 
+%> 
+</body> 
+</html> 

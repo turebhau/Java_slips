@@ -1,0 +1,90 @@
+1) Write a Java program to display information about all columns in the 
+DONAR table using ResultSetMetaData.
+
+CREATE DATABASE test;
+ \c test;
+CREATE TABLE DONAR (
+    DID INT PRIMARY KEY,
+    DName VARCHAR(50),
+    BloodGroup VARCHAR(5),
+    Age INT,
+    City VARCHAR(50)
+);
+INSERT INTO DONAR VALUES (1, 'Amit', 'A+', 25, 'Nashik');
+INSERT INTO DONAR VALUES (2, 'Neha', 'B+', 30, 'Pune');
+INSERT INTO DONAR VALUES (3, 'Rahul', 'O-', 28, 'Mumbai');
+INSERT INTO DONAR VALUES (4, 'Priya', 'AB+', 22, 'Delhi');
+exit
+exit
+vim DonarMetaData.java
+javac DonarMetaData.java
+java DonarMetaData
+
+import java.sql.*; 
+public class DonarMetaData { 
+public static void main(String[] args) { 
+Connection con = null; 
+PreparedStatement ps = null; 
+ResultSet rs = null; 
+try { 
+Class.forName("org.postgresql.Driver");       
+con = DriverManager.getConnection("jdbc:postgresql:test",    
+"postgres","bcs"); 
+ps = con.prepareStatement("SELECT * FROM DONAR"); 
+rs = ps.executeQuery(); 
+ResultSetMetaData rsmd = rs.getMetaData(); 
+int count = rsmd.getColumnCount(); 
+System.out.println("Total Columns: " + count); 
+for (int i = 1; i <= count; i++) { 
+System.out.println("Column " + i + " Name: " + 
+rsmd.getColumnName(i)); 
+                System.out.println("Column " + i + " Type: " + 
+rsmd.getColumnTypeName(i)); 
+                System.out.println("Column " + i + " Size: " + 
+rsmd.getColumnDisplaySize(i)); 
+                System.out.println("---------------------------"); 
+            } 
+ 
+        } catch (Exception e) { 
+            e.printStackTrace(); 
+        } finally { 
+            try { 
+                if (rs != null) 
+                    rs.close(); 
+                if (ps != null) 
+                    ps.close(); 
+                if (con != null) 
+                    con.close(); 
+            } catch (Exception e) { 
+                e.printStackTrace(); 
+            } 
+        } 
+    } 
+} 
+ 
+2)Write a Java program to create LinkedList of integer objects and 
+perform the following: 
+ i. Add element at first position  
+ii. Delete last element  
+iii. Display the size of link list. 
+
+//vim LinkedListDemo.java 
+
+import java.util.LinkedList; 
+ 
+public class LinkedListDemo { 
+    public static void main(String[] args) { 
+        LinkedList<Integer> list = new LinkedList<>(); 
+ 
+        list.add(10); 
+        list.add(20); 
+        list.add(30); 
+ 
+        list.addFirst(5); 
+ 
+        list.removeLast(); 
+ 
+        System.out.println("LinkedList: " + list); 
+        System.out.println("Size of LinkedList: " + list.size()); 
+    } 
+} 

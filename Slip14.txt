@@ -1,0 +1,130 @@
+Q 1Write a Java program using Multithreading for a simple search engine. 
+Accept a string to be searched. Search the string in all text files in the 
+current folder. Use a separate thread for each file. The result should 
+display the filename and line number where the string is found. 
+ 
+//  vim SearchThread.java
+
+tow text file create
+file1.txt(hello java)
+file2.txt (i am programmer)
+// hello java
+
+import java.io.*; 
+ 
+public class SearchThread extends Thread  
+{ 
+    File f1; 
+    String fname; 
+    static String str; 
+    String line; 
+    LineNumberReader reader = null; 
+ 
+     
+    SearchThread(String fname)  
+    { 
+        this.fname = fname; 
+        f1 = new File(fname); 
+    } 
+ 
+    public void run()  
+    {             
+        try  
+        {   
+            FileReader fr = new FileReader(f1); 
+            reader = new LineNumberReader(fr); 
+ 
+            while((line = reader.readLine()) != null)  
+            { 
+                if(line.indexOf(str) != -1)  
+                { 
+                    System.out.println("String found in " + fname +  
+                    " at line " + reader.getLineNumber()); 
+                } 
+            } 
+            reader.close(); 
+        }  
+        catch(Exception e)  
+        { 
+            System.out.println(e); 
+        } 
+    } 
+ 
+    public static void main(String[] args) throws IOException  
+    { 
+        Thread t[] = new Thread[20]; 
+ 
+        BufferedReader br = new BufferedReader( 
+                new InputStreamReader(System.in)); 
+ 
+        System.out.println("Enter String to search:"); 
+        str = br.readLine(); 
+ 
+        FilenameFilter filter = new FilenameFilter()  
+        { 
+            public boolean accept(File file, String name)   
+            { 
+                return name.endsWith(".txt"); 
+            } 
+        }; 
+ 
+        File dir1 = new File("."); 
+        File[] files = dir1.listFiles(filter); 
+ 
+        if (files.length == 0)  
+        { 
+            System.out.println("No files available with this extension"); 
+        }  
+        else  
+        { 
+            for(int i = 0; i < files.length; i++)  
+            { 
+                t[i] = new SearchThread(files[i].getName()); 
+                t[i].start(); 
+            } 
+        } 
+    } 
+} 
+
+2) Write a JSP program to calculate sum of first and last digit of a given 
+number. Display sum in Red Color with font size 18. 
+
+cd /var/lib/tomcat/webapps/Root
+//sudo vim SumFirstLast.jsp
+//http://localhost:8080/SumFirstLast.jsp
+//-------------Or----------------
+//localhost:8080/SumFirstLast.jsp
+
+<%@ page import="java.util.*" %> 
+<html> 
+<head><title>Sum of First and Last Digit</title></head> 
+<body> 
+<h2>Sum of First and Last Digit</h2> 
+<hr> 
+<form action="SumFirstLast.jsp" method="post"> 
+Enter a number: <input type="text" name="num"> 
+<input type="submit" value="Calculate" name="submit"> 
+</form> 
+<% 
+if(request.getParameter("submit") != null) 
+{ 
+String input = request.getParameter("num"); 
+if(input != null && input.matches("\\d+")) 
+{ 
+int num = Integer.parseInt(input); 
+int lastDigit = num % 10; 
+int firstDigit = num; 
+while(firstDigit >= 10) firstDigit /= 10; 
+int sum = firstDigit + lastDigit; 
+out.println("<h3><span style='color:red; font-size:18px;'>Sum of first and 
+last digit: " + sum + "</span></h3>"); 
+} 
+else 
+{ 
+out.println("<h3><span style='color:red;'>Please enter a valid 
+number!</span></h3>"); 
+} 
+} 
+%> 
+</body> 
+</html> 

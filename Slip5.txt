@@ -1,0 +1,132 @@
+1) Write a Java Program to create the hash table that will maintain the 
+mobile number and student name. Display the details of student using 
+Enumeration interface. 
+
+//  saved by vim Silp15_2.java
+
+import java.io.*; 
+import java.util.*; 
+class Slip15_2 
+{ 
+public static void main(String args[]) throws Exception 
+{ 
+BufferedReader br = new BufferedReader(new 
+InputStreamReader(System.in)); 
+Hashtable<String, String> ht = new Hashtable<String, String>(); 
+String name, mno; 
+System.out.println("Enter number of Students: "); 
+int n = Integer.parseInt(br.readLine()); 
+for(int i = 0; i < n; i++) 
+{ 
+System.out.print("Enter Student Name: "); 
+name = br.readLine(); 
+System.out.print("Enter Student Mobile Number: "); 
+mno = br.readLine(); 
+ht.put(name, mno); 
+} 
+System.out.println("\nHashtable = " + ht); 
+Enumeration<String> k = ht.keys(); 
+Enumeration<String> v = ht.elements(); 
+System.out.println("\nStudent Name\tMobile Number"); 
+while(k.hasMoreElements()) 
+{ 
+System.out.println(k.nextElement() + "\t\t" + v.nextElement()); 
+} 
+} 
+} 
+2) Create a JSP page for an online multiple choice test. The questions are 
+randomly selected from a database and displayed on the screen. The 
+choices are displayed using radio buttons. When the user clicks on next, the 
+next question is displayed. When the user clicks on submit, display the total 
+score on the screen.
+
+sudo su postgres
+password rjspm123
+psql
+CREATE DATABASE hospital;
+
+\c hospital;
+
+CREATE TABLE patient (
+    pno INT PRIMARY KEY,
+    pname VARCHAR(50),
+    address VARCHAR(100),
+    age INT,
+    disease VARCHAR(50)
+);
+
+INSERT INTO patient VALUES
+(1,'Amit','Pune',30,'Flu'),
+(2,'Sneha','Mumbai',25,'Fever'),
+(3,'Rahul','Nashik',40,'Diabetes');
+exit
+exit
+
+cd /var/lib/tomcat/webapps/Root
+//sudo vim test.jsp
+//http://localhost:8080/test.jsp  
+
+<html> 
+<head> 
+<title>Online Test</title> 
+</head> 
+<body> 
+<%@ page import="java.sql.*" %> 
+<% 
+Integer score; 
+if(session.getAttribute("score")==null) 
+{ 
+score = 0; 
+session.setAttribute("score",score); 
+} 
+else 
+{ 
+score = (Integer)session.getAttribute("score"); 
+} 
+String submit = request.getParameter("submit"); 
+if(submit!=null) 
+{ 
+out.println("<h2>Your Score : "+score+"</h2>"); 
+session.invalidate(); 
+} 
+else 
+{ 
+Class.forName("com.mysql.jdbc.Driver"); 
+Connection con = DriverManager.getConnection( 
+"jdbc:postgresql:hospital”, 
+"postgres", 
+"bcs"); 
+//myDB
+Statement st = con.createStatement(); 
+ResultSet rs = st.executeQuery( 
+"SELECT * FROM test ORDER BY RAND() LIMIT 1"); 
+String choice = request.getParameter("cha"); 
+String ans = request.getParameter("ans"); 
+if(choice!=null && choice.equals(ans)) 
+{ 
+score = score + 1; 
+session.setAttribute("score",score); 
+} 
+out.println("<form action='test.jsp'>"); 
+while(rs.next()) 
+{ 
+out.println("<h3>"+rs.getString(2)+"</h3>"); 
+out.println("<input type='radio' name='cha' 
+value='"+rs.getString(3)+"'>"+rs.getString(3)+"<br>"); 
+out.println("<input type='radio' name='cha' 
+value='"+rs.getString(4)+"'>"+rs.getString(4)+"<br>"); 
+out.println("<input type='radio' name='cha' 
+value='"+rs.getString(5)+"'>"+rs.getString(5)+"<br>"); 
+out.println("<input type='radio' name='cha' 
+value='"+rs.getString(6)+"'>"+rs.getString(6)+"<br>"); 
+out.println("<input type='hidden' name='ans' value='"+rs.getString(7)+"'>"); 
+out.println("<br><input type='submit' value='Next'>"); 
+} 
+out.println("</form>"); 
+out.println("<form action='test.jsp'>"); 
+out.println("<input type='submit' name='submit' value='Submit'>"); 
+out.println("</form>"); 
+} 
+%> 
+</body>
+</html>

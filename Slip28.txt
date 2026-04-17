@@ -1,0 +1,54 @@
+1) Write a JSP script to accept a String from a user and display it in 
+reverse order. 
+
+cd /var/lib/tomcat/webapps/Root
+//sudo vim reverse.jsp
+//http://localhost:8080/reverse.jsp
+//-------------Or----------------
+//localhost:8080/reverse.jsp
+
+<html> 
+<head> 
+<title>Reverse String</title> 
+</head> 
+<body> 
+<form method="post"> 
+Enter String: <input type="text" name="str" /> 
+<input type="submit" value="Reverse" /> 
+</form> 
+<% 
+String s = request.getParameter("str"); 
+if (s != null && !s.isEmpty()) { 
+String rev = ""; 
+for (int i = s.length() - 1; i >= 0; i--) { 
+rev = rev + s.charAt(i); 
+} 
+%> 
+<h2>Reversed String: <%= rev %></h2> 
+<% 
+} 
+%> 
+</body> 
+</html> 
+2) Write a java program to display name of currently executing Thread in 
+multithreading. 
+
+//vim ThreadNameDemo.java
+
+class MyThread extends Thread { 
+public void run() { 
+System.out.println("Current Thread: " 
++Thread.currentThread().getName()); 
+} 
+} 
+public class ThreadNameDemo { 
+public static void main(String[] args) { 
+MyThread t1 = new MyThread(); 
+MyThread t2 = new MyThread(); 
+t1.setName("Thread-1"); 
+t2.setName("Thread-2"); 
+t1.start(); 
+t2.start(); 
+System.out.println("Main Thread: " + Thread.currentThread().getName()); 
+} 
+}

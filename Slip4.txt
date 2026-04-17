@@ -1,0 +1,145 @@
+1.Write a Java program using Runnable interface to blink Text on the 
+JFrame (Use Swing) 
+
+//   vim BilnkText.java
+
+import java.awt.*; 
+import javax.swing.*; 
+ 
+public class BlinkText extends JFrame implements Runnable 
+{ 
+    Thread t; 
+    JLabel l1; 
+    int f; 
+ 
+    public BlinkText() 
+    { 
+        setLayout(null); 
+ 
+        l1 = new JLabel("Hello JAVA"); 
+        l1.setBounds(100,100,100,40); 
+        add(l1); 
+ 
+        setSize(300,300); 
+        setVisible(true); 
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
+ 
+        f = 0; 
+ 
+        t = new Thread(this); 
+        t.start(); 
+    } 
+ 
+    public void run() 
+    { 
+        try 
+        { 
+            while(true) 
+            { 
+                if(f==0) 
+                { 
+                    Thread.sleep(500); 
+                    l1.setText(""); 
+                    f=1; 
+                } 
+                else 
+                { 
+                    Thread.sleep(500); 
+                    l1.setText("Hello JAVA"); 
+                    f=0; 
+                } 
+            } 
+        } 
+        catch(Exception e) 
+        { 
+            System.out.println(e); 
+        } 
+    } 
+ 
+    public static void main(String args[]) 
+    { 
+        new BlinkText(); 
+    } 
+} 
+ 
+ 
+ 
+2) Write a Java program to store city names and their STD codes using an 
+appropriate  
+collection and perform following operations:  
+     i. Add a new city and its code (No duplicates)  
+    ii. Remove a city from the collection  
+   iii. Search for a city name and display the code 
+
+//  vim CitySTDApp.java
+ 
+import javax.swing.*; 
+import java.awt.*; 
+import java.awt.event.*; 
+import java.util.HashMap; 
+ 
+public class CitySTDApp extends JFrame implements ActionListener { 
+JTextField txtCity, txtCode; 
+JButton btnAdd, btnRemove, btnSearch; 
+JTextArea displayArea; 
+HashMap<String, String> cityMap = new HashMap<>(); 
+public CitySTDApp() { 
+setTitle("City STD Code Manager"); 
+setSize(400, 350); 
+setLayout(new FlowLayout()); 
+setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
+add(new JLabel("City Name:")); 
+txtCity = new JTextField(15); 
+add(txtCity); 
+add(new JLabel("STD Code:")); 
+txtCode = new JTextField(10); 
+add(txtCode); 
+btnAdd = new JButton("Add"); 
+btnRemove = new JButton("Remove"); 
+btnSearch = new JButton("Search"); 
+add(btnAdd); 
+add(btnRemove); 
+add(btnSearch); 
+displayArea = new JTextArea(10, 30); 
+displayArea.setEditable(false); 
+add(new JScrollPane(displayArea)); 
+btnAdd.addActionListener(this); 
+btnRemove.addActionListener(this); 
+btnSearch.addActionListener(this); 
+setVisible(true); 
+} 
+public void actionPerformed(ActionEvent e) { 
+String city = txtCity.getText().trim(); 
+String code = txtCode.getText().trim(); 
+if (e.getSource() == btnAdd) { 
+if (cityMap.containsKey(city)) { 
+JOptionPane.showMessageDialog(this, "City already exists!"); 
+} else { 
+cityMap.put(city, code); 
+JOptionPane.showMessageDialog(this, "City added 
+successfully"); 
+} 
+} else if (e.getSource() == btnRemove) { 
+if (cityMap.remove(city) != null) { 
+JOptionPane.showMessageDialog(this, "City removed 
+successfully"); 
+} else { 
+JOptionPane.showMessageDialog(this, "City not found"); 
+} 
+} else if (e.getSource() == btnSearch) { 
+if (cityMap.containsKey(city)) { 
+JOptionPane.showMessageDialog(this, 
+"STD Code of " + city + " is " + cityMap.get(city)); 
+} else { 
+JOptionPane.showMessageDialog(this, "City not found"); 
+} 
+} 
+displayArea.setText("City - STD Code\n"); 
+for (String c : cityMap.keySet()) { 
+displayArea.append(c + " - " + cityMap.get(c) + "\n"); 
+} 
+} 
+public static void main(String[] args) { 
+new CitySTDApp(); 
+} 
+}

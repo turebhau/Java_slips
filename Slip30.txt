@@ -1,0 +1,181 @@
+1)Write a java program using Multithreading to demonstrate drawing 
+Indian Flag (Use Swing).
+
+//vim IndianFlagMultiThread.java
+
+ import javax.swing.*; 
+import java.awt.*; 
+ 
+public class IndianFlagMultiThread extends JPanel { 
+ 
+    private boolean saffronDone = false; 
+    private boolean whiteDone = false; 
+    private boolean greenDone = false; 
+    private boolean chakraDone = false; 
+ 
+    @Override 
+    protected void paintComponent(Graphics g) { 
+        super.paintComponent(g); 
+ 
+        if (saffronDone) { 
+            g.setColor(Color.ORANGE); 
+            g.fillRect(100, 50, 300, 50); 
+        } 
+ 
+        if (whiteDone) { 
+            g.setColor(Color.WHITE); 
+            g.fillRect(100, 100, 300, 50); 
+        } 
+ 
+        if (greenDone) { 
+            g.setColor(Color.GREEN); 
+            g.fillRect(100, 150, 300, 50); 
+        } 
+ 
+        if (chakraDone) { 
+            g.setColor(Color.BLUE); 
+            g.drawOval(225, 105, 50, 50); 
+ 
+            for (int i = 0; i < 24; i++) { 
+                double angle = Math.toRadians(i * 15); 
+                int x1 = 250; 
+                int y1 = 130; 
+                int x2 = (int) (x1 + 25 * Math.cos(angle)); 
+                int y2 = (int) (y1 + 25 * Math.sin(angle)); 
+                g.drawLine(x1, y1, x2, y2); 
+            } 
+        } 
+    } 
+ 
+    class SaffronThread extends Thread { 
+        public void run() { 
+            try { 
+                Thread.sleep(500); 
+                saffronDone = true; 
+                repaint(); 
+            } catch (Exception e) {} 
+        } 
+    } 
+ 
+    class WhiteThread extends Thread { 
+        public void run() { 
+            try { 
+                Thread.sleep(1000); 
+                whiteDone = true; 
+                repaint(); 
+            } catch (Exception e) {} 
+        } 
+    } 
+ 
+    class GreenThread extends Thread { 
+        public void run() { 
+            try { 
+                Thread.sleep(1500); 
+                greenDone = true; 
+                repaint(); 
+            } catch (Exception e) {} 
+        } 
+    } 
+ 
+    class ChakraThread extends Thread { 
+        public void run() { 
+            try { 
+                Thread.sleep(2000); 
+                chakraDone = true; 
+                repaint(); 
+            } catch (Exception e) {} 
+        } 
+    } 
+ 
+    public static void main(String[] args) { 
+        JFrame frame = new JFrame("Indian Flag using Multithreading"); 
+        IndianFlagMultiThread panel = new IndianFlagMultiThread(); 
+ 
+        frame.add(panel); 
+        frame.setSize(500, 300); 
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
+        frame.setVisible(true); 
+ 
+        panel.new SaffronThread().start(); 
+        panel.new WhiteThread().start(); 
+        panel.new GreenThread().start(); 
+        panel.new ChakraThread().start(); 
+    } 
+} 
+ 
+2)Write the Java program for the implementation of scrollable ResultSet. 
+Assume Teacher table with attributes(TID,TName,Salary) is already 
+created. 
+
+sudo su postgres
+password rjspm123
+psql
+create database test;
+\c test;
+
+CREATE TABLE Teacher (
+    TID INT PRIMARY KEY,
+    TName VARCHAR(50),
+    Salary DOUBLE PRECISION
+);
+exit
+exit
+vim ScrollableResultSetDemo.java
+javac ScrollableResultSetDemo.java
+java ScrollableResultSetDemo
+ 
+ import java.sql.*; 
+ 
+public class ScrollableResultSetDemo { 
+    public static void main(String[] args) { 
+        try { 
+Class.forName("org.postgresql.Driver");       
+            con = DriverManager.getConnection("jdbc:postgresql:test",    
+"postgres","bcs"); 
+ 
+            Statement stmt = con.createStatement( 
+                ResultSet.TYPE_SCROLL_INSENSITIVE, 
+                ResultSet.CONCUR_READ_ONLY); 
+ 
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Teacher"); 
+ 
+            System.out.println("Forward:"); 
+            while (rs.next()) { 
+                System.out.println(rs.getInt(1) + " " + 
+                                   rs.getString(2) + " " + 
+                                   rs.getDouble(3)); 
+            } 
+ 
+            System.out.println("\nBackward:"); 
+            while (rs.previous()) { 
+                System.out.println(rs.getInt("TID") + " " + 
+                                   rs.getString("TName") + " " + 
+                                   rs.getDouble("Salary")); 
+            } 
+ 
+            System.out.println("\nFirst Record:"); 
+            rs.first(); 
+            System.out.println(rs.getInt(1) + " " + 
+                               rs.getString(2) + " " + 
+                               rs.getDouble(3)); 
+ 
+            System.out.println("\nLast Record:"); 
+            rs.last(); 
+            System.out.println(rs.getInt(1) + " " + 
+                               rs.getString(2) + " " + 
+                               rs.getDouble(3)); 
+ 
+            System.out.println("\nAbsolute (2nd Record):"); 
+            rs.absolute(2); 
+            System.out.println(rs.getInt(1) + " " + 
+                               rs.getString(2) + " " + 
+                               rs.getDouble(3)); 
+ 
+            rs.close(); 
+            stmt.close(); 
+            con.close(); 
+        } catch (Exception e) { 
+            System.out.println(e); 
+        } 
+    } 
+}

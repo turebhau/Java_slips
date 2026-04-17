@@ -1,0 +1,110 @@
+1. Write a java program to create a TreeSet, add some colors (String) and 
+print out the content of TreeSet in ascending order. 
+
+// saved by vim Exercise1.java
+
+import java.util.TreeSet; 
+public class Exercise1  
+{ 
+public static void main(String[] args)  
+{ 
+TreeSet<String> tree_set = new TreeSet<String>(); 
+tree_set.add("Red"); 
+tree_set.add("Green"); 
+tree_set.add("Orange"); 
+tree_set.add("White"); 
+tree_set.add("Black"); 
+System.out.println("Tree set: "); 
+System.out.println(tree_set); 
+} 
+} 
+2) Write a Java program to accept the details of Teacher (TNo, TName, 
+Subject). Insert at least 5 Records into Teacher Table and display the 
+details of Teacher who is teaching “JAVA” Subject. (Use 
+PreparedStatement Interface) 
+
+sudo su postgres
+password rjspm123
+psql
+create database test;
+\c test;
+
+CREATE TABLE Teacher (
+    TNo INT PRIMARY KEY,
+    TName VARCHAR(50),
+    Subject VARCHAR(30)
+);
+exit
+exit
+vim Slip16_2.java
+javac Slip16_2.java
+java Slip16_2
+ 
+import java.sql.*; 
+import java.io.*; 
+ 
+class Slip16_2 
+{ 
+    public static void main(String a[]) 
+    { 
+        PreparedStatement ps; 
+        Connection con; 
+ 
+        try 
+        { 
+            Class.forName("org.postgresql.Driver"); 
+ 
+             
+            con = DriverManager.getConnection( 
+                    "jdbc:postgresql:test", 
+                    "postgres", 
+                    "bcs"); 
+ 
+            if(con == null) 
+            { 
+                System.out.println("Connection Failed......"); 
+                System.exit(1); 
+            } 
+ 
+            System.out.println("Connection Established......"); 
+ 
+            BufferedReader br = new BufferedReader( 
+        new InputStreamReader(System.in)); 
+ 
+            String query = "insert into Customer values(?,?,?,?)"; 
+            ps = con.prepareStatement(query); 
+ 
+            System.out.println("Customer Details...."); 
+ 
+            System.out.println("Enter CID:"); 
+            int cid = Integer.parseInt(br.readLine()); 
+            ps.setInt(1, cid); 
+ 
+            System.out.println("Enter Name:"); 
+            String name = br.readLine(); 
+            ps.setString(2, name); 
+ 
+            System.out.println("Enter Address:"); 
+            String add = br.readLine(); 
+            ps.setString(3, add); 
+ 
+            System.out.println("Enter Phone No:"); 
+            String phno = br.readLine(); 
+            ps.setString(4, phno); 
+ 
+            int no = ps.executeUpdate(); 
+ 
+            if(no != 0) 
+                System.out.println("Data inserted successfully....."); 
+            else 
+                System.out.println("Data NOT inserted"); 
+ 
+            con.close(); 
+        } 
+        catch(Exception e) 
+        { 
+            e.printStackTrace(); 
+        } 
+    } 
+} 
+ 

@@ -1,0 +1,108 @@
+1.Write a JSP program to display the details of Patient (PNo, PName, 
+Address, age, disease) in tabular form on browser. 
+ 
+sudo su postgres
+password rjspm123
+psql
+CREATE DATABASE hospital;
+
+
+\c hospital;
+
+CREATE TABLE patient (
+    pno INT PRIMARY KEY,
+    pname VARCHAR(50),
+    address VARCHAR(100),
+    age INT,
+    disease VARCHAR(50)
+);
+
+INSERT INTO patient VALUES
+(1,'Amit','Pune',30,'Flu'),
+(2,'Sneha','Mumbai',25,'Fever'),
+(3,'Rahul','Nashik',40,'Diabetes');
+
+exit
+exit
+cd /var/lib/tomcat/webapps/Root
+//sudo vim patient.jsp
+//http://localhost:8080/patient.jsp
+//-------------Or----------------
+//localhost:8080/patient.jsp
+
+<html> 
+<body> 
+<%@ page import="java.sql.*" %> 
+<% 
+try 
+{ 
+Class.forName("org.postgresql.Driver"); 
+Connection cn = DriverManager.getConnection( 
+"jdbc:postgresql: hospital", 
+"postgres", 
+"bcs" 
+); 
+Statement st = cn.createStatement(); 
+ResultSet rs = st.executeQuery("select * from patient"); 
+%> 
+<table border="1" width="50%"> 
+<tr> 
+<th>Patient No</th> 
+<th>Name</th> 
+<th>Address</th> 
+<th>Age</th> 
+<th>Disease</th> 
+</tr> 
+<% 
+while(rs.next()) 
+{ 
+%> 
+<tr> 
+<td><%= rs.getInt("pno") %></td> 
+<td><%= rs.getString("pname") %></td> 
+<td><%= rs.getString("address") %></td> 
+<td><%= rs.getInt("age") %></td> 
+<td><%= rs.getString("disease") %></td> 
+</tr> 
+<% 
+} 
+cn.close(); 
+} 
+catch(Exception e) 
+{ 
+out.println(e); 
+} 
+%> 
+</table> 
+</body> 
+</html> 
+
+2.Write a Java program to create LinkedList of String objects and perform 
+the following: 
+i. Add element at the end of the list  
+ii. Delete first element of the list  
+iii. Display the contents of list in reverse order 
+
+vim LinkedListExample.java
+
+import java.util.*; 
+public class LinkedListExample 
+{ 
+public static void main(String[] args) 
+{ 
+LinkedList<String> list = new LinkedList<String>(); 
+list.add("Apple"); 
+list.add("Banana"); 
+list.add("Mango"); 
+list.add("Orange"); 
+System.out.println("Original List: " + list); 
+list.removeFirst(); 
+System.out.println("After deleting first element: " + list); 
+System.out.println("List in reverse order:"); 
+ListIterator<String> it = list.listIterator(list.size()); 
+while(it.hasPrevious()) 
+{ 
+            System.out.println(it.previous()); 
+        } 
+    } 
+} 

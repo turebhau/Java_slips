@@ -1,0 +1,100 @@
+1) Write a java program to accept 'N' Subject names from a user store them 
+into LinkedList Collection and display them by using iterator interface.  
+
+//vim Main.java
+
+import java.util.*; 
+public class Main { 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+        System.out.print("Enter number of subjects: "); 
+        int n = sc.nextInt(); 
+        sc.nextLine(); 
+ 
+        LinkedList<String> subjects = new LinkedList<>(); 
+ 
+        for (int i = 0; i < n; i++) { 
+            System.out.print("Enter subject " + (i + 1) + ": "); 
+            String sub = sc.nextLine(); 
+            subjects.add(sub); 
+        } 
+ 
+        Iterator<String> it = subjects.iterator(); 
+ 
+        System.out.println("Subjects are:"); 
+        while (it.hasNext()) { 
+            System.out.println(it.next()); 
+        } 
+    } 
+} 
+ 
+2) Write a java program using multithreading to solve producer consumer 
+problem in which a producer produces a value and consumer consume the 
+value before producer generate the next value (hint: use thread 
+synchronization) 
+
+//vim ProducerConsumer.java
+
+class Data { 
+    private int value; 
+    private boolean flag = false; 
+ 
+    public synchronized void produce(int v) throws InterruptedException { 
+        while (flag) 
+            wait(); 
+        value = v; 
+        System.out.println("Produced: " + value); 
+        flag = true; 
+        notify(); 
+    } 
+ 
+    public synchronized void consume() throws InterruptedException { 
+        while (!flag) 
+            wait(); 
+        System.out.println("Consumed: " + value); 
+        flag = false; 
+        notify(); 
+    } 
+} 
+ 
+class Producer extends Thread { 
+    Data d; 
+ 
+    Producer(Data d) { 
+        this.d = d; 
+    } 
+ 
+    public void run() { 
+        try { 
+            for (int i = 1; i <= 5; i++) { 
+                d.produce(i); 
+            } 
+        } catch (Exception e) { 
+        } 
+    } 
+} 
+ 
+class Consumer extends Thread { 
+    Data d; 
+ 
+    Consumer(Data d) { 
+        this.d = d; 
+    } 
+ 
+    public void run() { 
+        try { 
+            for (int i = 1; i <= 5; i++) { 
+                d.consume(); 
+            } 
+        } catch (Exception e) { 
+        } 
+    } 
+} 
+ 
+public class ProducerConsumer { 
+    public static void main(String[] args) { 
+        Data d = new Data(); 
+        new Producer(d).start(); 
+        new Consumer(d).start(); 
+    } 
+} 
